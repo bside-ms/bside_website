@@ -90,9 +90,6 @@ Previously `lib/redirect/redirect.js` fetched redirects at **image build**. Done
 
 ### B3. CMS admin copy (German)
 
-- [ ] Page `bside`: intro and four tiles come from global **Über die B-Side**; body blocks are this page.
-- [ ] Locale hint: DE and EN layouts are separate. Publish the language you edited.
-- [ ] Distinguish **Live-Seite** vs **Vorschau**.
 - [x] Redirects collection: replace “needs frontend restart” with “live within a minute” after B2. (Hint text is in CMS PR `feat/redirect-status`.)
 
 ### B2b. Two redirect mechanisms
@@ -142,27 +139,20 @@ Website `.env.skel` is wrong for local work today.
 - [x] Comment `PREVIEW_TOKEN` as unused.
 - [x] CMS skel: `REVALIDATION_KEY=EXAMPLE_REVALIDATION_KEY`.
 
-### C2. Boot docs and types sync
-
-- [ ] Document in both `AGENTS.md` + README: CMS `docker compose up -d` then `yarn dev` on 3000; website `npm run dev` on 3001.
-- [ ] Document that admin login needs Keycloak (`CLIENT_SECRET`). Empty secret means no admin UI. Do not re-enable local passwords here.
-- [ ] Document that `/kultur`, `/quartier`, `/bside/kollektiv` 404 on an empty local DB (hardcoded production Mongo ids).
-- [ ] CMS script `yarn sync:types`: `generate:types`, copy to `../bside_website/types/payload/payload-types.ts` if that path exists, otherwise print the GitHub target.
-
 ### C3. Small CI hygiene
 
-- [ ] Both workflows: `actions/checkout@v4`.
-- [ ] Website CI: add `npm run tsc`.
+- [x] Both workflows: `actions/checkout@v4`.
+- [x] Website CI: add `npm run tsc`.
 - [ ] Optional: rename `docker-image.yml`. Website CI on `main` now builds and pushes the image (see G0).
 
 ### C4. Independent OrbStack compose (no Node on the host)
 
 Not the production Dockerfiles. Each repo keeps its own compose. Start the stacks separately. No shared project, no sibling build context.
 
-- [ ] This repo: `docker-compose.dev.yml` with `npm run dev` in `node:20`, port 3001, source bind-mounted, `node_modules` in a named volume. `PAYLOAD_URL=http://host.docker.internal:3000`.
-- [ ] CMS repo: its own `docker-compose.dev.yml` with Mongo plus Payload as `yarn dev` in `node:20`, port 3000, same volume pattern.
-- [ ] Website may start alone. Pages 404 if the CMS stack is down.
-- [ ] Do not use the production image (Chrome, amd64, `next start`) for daily coding.
+- [x] This repo: `docker-compose.dev.yml` with `npm run dev` in `node:20`, port 3001, source bind-mounted, `node_modules` in a named volume. `PAYLOAD_URL=http://host.docker.internal:3000`.
+- [x] CMS repo: its own `docker-compose.dev.yml` with Mongo plus Payload as `yarn dev` in `node:20`, port 3000, same volume pattern.
+- [x] Website may start alone. Pages 404 if the CMS stack is down.
+- [x] Do not use the production image (Chrome, amd64, `next start`) for daily coding.
 
 ---
 
@@ -172,19 +162,8 @@ Do this after A and B so the text matches how publish actually works.
 
 ### D1. Agent docs
 
-- [ ] Update both `AGENTS.md` files: revalidation flow, secrets, runtime redirects, event slug format, local boot.
-- [ ] Leave production `PREVIEW_TOKEN` / unused keys on the server until someone removes them by hand.
-
-### D2. Editor handbook in the CMS
-
-A page **inside the admin**, German, linked from the nav. Not Confluence, not a public website page.
-
-- [ ] How the loop works: Speichern vs Veröffentlichen, Vorschau vs Live-Seite, a few seconds after publish, hard-reload.
-- [ ] Locales: DE and EN are separate. Publish the language you edited.
-- [ ] What lives where: Page `bside` vs global **Über die B-Side**, organisations vs circles vs events vs news, redirects, banner (`bannerId`).
-- [ ] Block catalog: every block slug editors can add, what it does, when to use it, image size hints (event 1080², circle 1280x720, etc.).
-- [ ] Tips: drafts, slugs / last-4 event URLs, circle names become kebab URLs, do not delete the three organisation docs, redirects are live without a website rebuild (after B2).
-- [ ] Keep B3 field-level hints. The handbook is the long version.
+- [x] Update both `AGENTS.md` files: revalidation flow, secrets, runtime redirects, event slug format, local boot.
+- [x] Leave production `PREVIEW_TOKEN` / unused keys on the server until someone removes them by hand.
 
 ---
 
@@ -196,10 +175,10 @@ Own PRs, after editors trust publish again. Never mix with A–D.
 
 Worth doing. Admin bugfixes, keep Next 15.
 
-- [ ] Bump `payload` and all `@payloadcms/*` from `3.68.1` to current 3.8x together.
-- [ ] Align website `@payloadcms/live-preview-react` (already `3.73`) with that CMS version.
-- [ ] `yarn generate:types` and `yarn generate:importmap`.
-- [ ] `yarn sync:types` or manual copy into this repo.
+- [x] Bump `payload` and all `@payloadcms/*` from `3.68.1` to current 3.8x together.
+- [x] Align website `@payloadcms/live-preview-react` (already `3.73`) with that CMS version.
+- [x] `yarn generate:types` and `yarn generate:importmap`.
+- [x] Copy `src/payload-types.ts` into `types/payload/payload-types.ts` in this repo by hand.
 - [ ] Click through admin, Keycloak login, draft/publish, media upload.
 
 Do **not** jump the CMS to Next 16 just because Payload templates did.
@@ -281,7 +260,7 @@ Website and CMS images are **public**. GitHub is public. The image may only bake
 
 ### G5. Optional later
 
-- [ ] Shared types package (only if `yarn sync:types` is still painful).
+- [ ] Shared types package (only if copying `payload-types.ts` by hand is still painful).
 - [x] CMS image build in GitHub Actions (see G0). Hygiene leftovers are G6 in the CMS ROADMAP.
 - [ ] Watchtower on `:latest`: do not do this.
 - [ ] Local password login / Keycloak-free CMS: out of scope unless admin-onboarding becomes a real block.
@@ -317,9 +296,7 @@ Own PRs. Do not mix with A–F.
 2. A2 CMS hooks + website extra paths, then A3 server env
 3. B1 preview slugs (can ride with A2)
 4. B2 runtime redirects
-5. B3 + C + D1 (copy, skel, agent docs, CI)
-6. D2 editor handbook in the CMS (after A and B are live)
-7. E1 Payload bump
-8. F and G when someone has backup time
+5. E1 Payload bump
+6. F and G when someone has backup time
 
 Each step should be mergeable alone. A without B already helps the `/bside` publish complaint.
