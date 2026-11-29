@@ -32,6 +32,14 @@ npm install
 npm run dev          # http://localhost:3001
 ```
 
+Without Node on the host:
+
+```bash
+docker compose -f docker-compose.dev.yml up   # http://localhost:3001
+```
+
+`PAYLOAD_URL` inside that container is `http://host.docker.internal:3000`. The browser still uses `http://localhost:3000`. Start the CMS compose first. Ports stay 3000 and 3001.
+
 Assume sibling clones (`bside_website` next to `bside_payload`). The CMS runs on port 3000, this app on 3001. Pages 404 when the CMS is down. On an empty local database `/kultur`, `/quartier` and `/bside/kollektiv` also 404, because they use hardcoded production Mongo ids.
 
 CMS admin login goes through Keycloak (`CLIENT_SECRET`). Without it there is no admin UI locally.
@@ -206,7 +214,7 @@ CMS redirects are **not** baked into the image. `middleware.ts` reads them at re
 ## Known traps
 
 - Publish not live in seconds: check that `REVALIDATION_KEY` is identical in the CMS `.env` and `website.env`, and look at the CMS log for `[revalidateWebsite]`. After changing the key, recreate both containers.
-- `NEXT_PUBLIC_IMAGE_URL`, `PREVIEW_TOKEN`, and `NEXT_PRIVATE_REVALIDATION_KEY` are dead. Do not wire new features to them.
+- `NEXT_PUBLIC_IMAGE_URL`, `PREVIEW_TOKEN`, and `NEXT_PRIVATE_REVALIDATION_KEY` are dead. Do not wire new features to them. Leave those keys in server `website.env` until someone removes them by hand.
 - The website README "Live Release" section may still mention old image names. The live registry is `bsidems`.
 - `PAYLOAD_CONFIG_PATH` on the **CMS** compose is a Payload v2 leftover; ignore it from this repo.
 - GraphQL is disabled on the CMS. Use REST `/api/{collection}`.

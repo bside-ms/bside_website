@@ -17,6 +17,8 @@ jobs:
               run: npm ci --force
             - name: Lint code
               run: npm run lint
+            - name: Type check
+              run: npm run tsc
             - name: Check code style
               run: npm run prettier
 
