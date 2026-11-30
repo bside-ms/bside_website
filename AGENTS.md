@@ -4,8 +4,6 @@ This is the public frontend for [b-side.ms](https://b-side.ms). It is a Next.js 
 
 Read this file before changing routing, CMS fetching, env vars, Docker, or anything that touches the sister repo.
 
-Planned work lives in [ROADMAP.md](./ROADMAP.md). Implement it in small PRs, not as one change.
-
 Sister CMS repo: [bside-ms/bside_payload](https://github.com/bside-ms/bside_payload). That repo has its own `AGENTS.md`. Treat the two as one system.
 
 ## What lives where
@@ -13,7 +11,7 @@ Sister CMS repo: [bside-ms/bside_payload](https://github.com/bside-ms/bside_payl
 | Piece     | Repo / host                                                         | Public URL                 | Runtime                                           |
 | --------- | ------------------------------------------------------------------- | -------------------------- | ------------------------------------------------- |
 | Website   | this repo                                                           | `https://b-side.ms`        | Next.js 14 Pages Router, port **3001**            |
-| CMS       | [bside-ms/bside_payload](https://github.com/bside-ms/bside_payload) | `https://cms.b-side.ms`    | Payload 3 on Next.js 15 App Router, port **3000** |
+| CMS       | [bside-ms/bside_payload](https://github.com/bside-ms/bside_payload) | `https://cms.b-side.ms`    | Payload 3 on Next.js 16 App Router, port **3000** |
 | MongoDB   | server only (not in this repo)                                      | `127.0.0.1:27017`          | `mongo:4.4.6`                                     |
 | Login     | external Keycloak                                                   | `https://login.b-side.ms`  | used by CMS admin, not by this website            |
 | Analytics | Matomo                                                              | `https://lernen.b-side.ms` | site id `4` in production                         |
@@ -136,7 +134,7 @@ Rich text is Slate, not Lexical. Serialiser: `components/blocks/richTextBlock/se
 | `/api/screenshot`                                | Puppeteer screenshot of allowlisted b-side URLs (Chrome is installed in the Docker image) |
 | `/api/notify`                                    | extra Matomo hit (SSR site id = `MATOMO_SITE_ID + 1`)                                     |
 
-`next-auth` is in `package.json` but unused (see ROADMAP E3). Do not build features on it.
+`next-auth` is in `package.json` but unused. Do not build features on it.
 
 ## Env vars
 

@@ -3,7 +3,7 @@
 
 services:
     website:
-        image: node:20
+        image: node:24.23.0
         working_dir: /app
         ports:
             - '3001:3001'
