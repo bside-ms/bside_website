@@ -4,8 +4,6 @@ This is the public frontend for [b-side.ms](https://b-side.ms). It is a Next.js 
 
 Read this file before changing routing, CMS fetching, env vars, Docker, or anything that touches the sister repo.
 
-Planned work lives in [ROADMAP.md](./ROADMAP.md). Implement it in small PRs, not as one change.
-
 Sister CMS repo: [bside-ms/bside_payload](https://github.com/bside-ms/bside_payload). That repo has its own `AGENTS.md`. Treat the two as one system.
 
 ## What lives where
@@ -13,7 +11,7 @@ Sister CMS repo: [bside-ms/bside_payload](https://github.com/bside-ms/bside_payl
 | Piece     | Repo / host                                                         | Public URL                 | Runtime                                           |
 | --------- | ------------------------------------------------------------------- | -------------------------- | ------------------------------------------------- |
 | Website   | this repo                                                           | `https://b-side.ms`        | Next.js 14 Pages Router, port **3001**            |
-| CMS       | [bside-ms/bside_payload](https://github.com/bside-ms/bside_payload) | `https://cms.b-side.ms`    | Payload 3 on Next.js 15 App Router, port **3000** |
+| CMS       | [bside-ms/bside_payload](https://github.com/bside-ms/bside_payload) | `https://cms.b-side.ms`    | Payload 3 on Next.js 16 App Router, port **3000** |
 | MongoDB   | server only (not in this repo)                                      | `127.0.0.1:27017`          | `mongo:4.4.6`                                     |
 | Login     | external Keycloak                                                   | `https://login.b-side.ms`  | used by CMS admin, not by this website            |
 | Analytics | Matomo                                                              | `https://lernen.b-side.ms` | site id `4` in production                         |
@@ -31,6 +29,14 @@ cp .env.skel .env
 npm install
 npm run dev          # http://localhost:3001
 ```
+
+Without Node on the host:
+
+```bash
+docker compose -f docker-compose.dev.yml up   # http://localhost:3001
+```
+
+`PAYLOAD_URL` inside that container is `http://host.docker.internal:3000`. The browser still uses `http://localhost:3000`. Start the CMS compose first. Ports stay 3000 and 3001.
 
 Assume sibling clones (`bside_website` next to `bside_payload`). The CMS runs on port 3000, this app on 3001. Pages 404 when the CMS is down. On an empty local database `/kultur`, `/quartier` and `/bside/kollektiv` also 404, because they use hardcoded production Mongo ids.
 
@@ -128,7 +134,7 @@ Rich text is Slate, not Lexical. Serialiser: `components/blocks/richTextBlock/se
 | `/api/screenshot`                                | Puppeteer screenshot of allowlisted b-side URLs (Chrome is installed in the Docker image) |
 | `/api/notify`                                    | extra Matomo hit (SSR site id = `MATOMO_SITE_ID + 1`)                                     |
 
-`next-auth` is in `package.json` but unused (see ROADMAP E3). Do not build features on it.
+`next-auth` is in `package.json` but unused. Do not build features on it.
 
 ## Env vars
 
@@ -206,7 +212,7 @@ CMS redirects are **not** baked into the image. `middleware.ts` reads them at re
 ## Known traps
 
 - Publish not live in seconds: check that `REVALIDATION_KEY` is identical in the CMS `.env` and `website.env`, and look at the CMS log for `[revalidateWebsite]`. After changing the key, recreate both containers.
-- `NEXT_PUBLIC_IMAGE_URL`, `PREVIEW_TOKEN`, and `NEXT_PRIVATE_REVALIDATION_KEY` are dead. Do not wire new features to them.
+- `NEXT_PUBLIC_IMAGE_URL`, `PREVIEW_TOKEN`, and `NEXT_PRIVATE_REVALIDATION_KEY` are dead. Do not wire new features to them. Leave those keys in server `website.env` until someone removes them by hand.
 - The website README "Live Release" section may still mention old image names. The live registry is `bsidems`.
 - `PAYLOAD_CONFIG_PATH` on the **CMS** compose is a Payload v2 leftover; ignore it from this repo.
 - GraphQL is disabled on the CMS. Use REST `/api/{collection}`.
