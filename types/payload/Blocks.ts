@@ -55,3 +55,13 @@ export interface HeadlineBlockProps {
     previousBlock?: string;
     nextBlock?: string;
 }
+
+export type ExhibitionBlockProps = Omit<
+    Extract<NonNullable<Circle['layout']>[number], { blockType: 'exhibition' }>,
+    'blockType' | 'blockName' | 'id'
+>;
+
+export type ImageRowBlockProps = Omit<
+    Extract<NonNullable<Circle['layout']>[number], { blockType: 'imageRow' }>,
+    'blockType' | 'blockName' | 'id'
+>;

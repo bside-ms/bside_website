@@ -344,6 +344,25 @@ export interface Organisation {
                     blockType: 'mediaBlock';
                 }
               | {
+                    headline?: string | null;
+                    /**
+                     * Die Bilder erscheinen in dieser Reihenfolge nebeneinander. Ein Klick öffnet sie groß.
+                     */
+                    images: {
+                        image: string | Media;
+                        caption?: string | null;
+                        id?: string | null;
+                    }[];
+                    /**
+                     * Originalformat zeigt die Bilder vollständig, Quadratisch schneidet sie für ein ruhiges Raster zu.
+                     */
+                    appearance: 'original' | 'square';
+                    width: 'normal' | 'full';
+                    id?: string | null;
+                    blockName?: string | null;
+                    blockType: 'imageRow';
+                }
+              | {
                     alignment: 'contentOnLeft' | 'contentOnRight' | 'contentOnBottom';
                     backgroundColor: 'white' | 'black';
                     headline?: string | null;
@@ -501,6 +520,25 @@ export interface Circle {
                     blockType: 'mediaBlock';
                 }
               | {
+                    headline?: string | null;
+                    /**
+                     * Die Bilder erscheinen in dieser Reihenfolge nebeneinander. Ein Klick öffnet sie groß.
+                     */
+                    images: {
+                        image: string | Media;
+                        caption?: string | null;
+                        id?: string | null;
+                    }[];
+                    /**
+                     * Originalformat zeigt die Bilder vollständig, Quadratisch schneidet sie für ein ruhiges Raster zu.
+                     */
+                    appearance: 'original' | 'square';
+                    width: 'normal' | 'full';
+                    id?: string | null;
+                    blockName?: string | null;
+                    blockType: 'imageRow';
+                }
+              | {
                     alignment: 'contentOnLeft' | 'contentOnRight' | 'contentOnBottom';
                     backgroundColor: 'white' | 'black';
                     headline?: string | null;
@@ -515,6 +553,46 @@ export interface Circle {
                     id?: string | null;
                     blockName?: string | null;
                     blockType: 'mediaContent';
+                }
+              | {
+                    title: string;
+                    subtitle?: string | null;
+                    /**
+                     * Leer lassen, wenn noch nicht bekannt.
+                     */
+                    dateFrom?: string | null;
+                    /**
+                     * Leer lassen, wenn dauerhaft oder noch nicht bekannt.
+                     */
+                    dateTo?: string | null;
+                    /**
+                     * z. B. Café-Wand, Gruppenraum 1
+                     */
+                    location?: string | null;
+                    /**
+                     * Die Bilder erscheinen in dieser Reihenfolge nebeneinander
+                     */
+                    images: {
+                        image: string | Media;
+                        caption?: string | null;
+                        id?: string | null;
+                    }[];
+                    richText: {
+                        [k: string]: unknown;
+                    }[];
+                    /**
+                     * z. B. Instagram oder Webseite der Künstler:in
+                     */
+                    links?:
+                        | {
+                              label: string;
+                              url: string;
+                              id?: string | null;
+                          }[]
+                        | null;
+                    id?: string | null;
+                    blockName?: string | null;
+                    blockType: 'exhibition';
                 }
               | {
                     headlineTitle: string;
@@ -800,6 +878,25 @@ export interface Page {
                     id?: string | null;
                     blockName?: string | null;
                     blockType: 'mediaBlock';
+                }
+              | {
+                    headline?: string | null;
+                    /**
+                     * Die Bilder erscheinen in dieser Reihenfolge nebeneinander. Ein Klick öffnet sie groß.
+                     */
+                    images: {
+                        image: string | Media;
+                        caption?: string | null;
+                        id?: string | null;
+                    }[];
+                    /**
+                     * Originalformat zeigt die Bilder vollständig, Quadratisch schneidet sie für ein ruhiges Raster zu.
+                     */
+                    appearance: 'original' | 'square';
+                    width: 'normal' | 'full';
+                    id?: string | null;
+                    blockName?: string | null;
+                    blockType: 'imageRow';
                 }
               | {
                     alignment: 'contentOnLeft' | 'contentOnRight' | 'contentOnBottom';
@@ -1177,6 +1274,22 @@ export interface CirclesSelect<T extends boolean = true> {
                         id?: T;
                         blockName?: T;
                     };
+              imageRow?:
+                  | T
+                  | {
+                        headline?: T;
+                        images?:
+                            | T
+                            | {
+                                  image?: T;
+                                  caption?: T;
+                                  id?: T;
+                              };
+                        appearance?: T;
+                        width?: T;
+                        id?: T;
+                        blockName?: T;
+                    };
               mediaContent?:
                   | T
                   | {
@@ -1186,6 +1299,32 @@ export interface CirclesSelect<T extends boolean = true> {
                         media?: T;
                         effects?: T;
                         richText?: T;
+                        id?: T;
+                        blockName?: T;
+                    };
+              exhibition?:
+                  | T
+                  | {
+                        title?: T;
+                        subtitle?: T;
+                        dateFrom?: T;
+                        dateTo?: T;
+                        location?: T;
+                        images?:
+                            | T
+                            | {
+                                  image?: T;
+                                  caption?: T;
+                                  id?: T;
+                              };
+                        richText?: T;
+                        links?:
+                            | T
+                            | {
+                                  label?: T;
+                                  url?: T;
+                                  id?: T;
+                              };
                         id?: T;
                         blockName?: T;
                     };
@@ -1275,6 +1414,22 @@ export interface OrganisationsSelect<T extends boolean = true> {
                         size?: T;
                         effects?: T;
                         caption?: T;
+                        id?: T;
+                        blockName?: T;
+                    };
+              imageRow?:
+                  | T
+                  | {
+                        headline?: T;
+                        images?:
+                            | T
+                            | {
+                                  image?: T;
+                                  caption?: T;
+                                  id?: T;
+                              };
+                        appearance?: T;
+                        width?: T;
                         id?: T;
                         blockName?: T;
                     };
@@ -1554,6 +1709,22 @@ export interface PagesSelect<T extends boolean = true> {
                         size?: T;
                         effects?: T;
                         caption?: T;
+                        id?: T;
+                        blockName?: T;
+                    };
+              imageRow?:
+                  | T
+                  | {
+                        headline?: T;
+                        images?:
+                            | T
+                            | {
+                                  image?: T;
+                                  caption?: T;
+                                  id?: T;
+                              };
+                        appearance?: T;
+                        width?: T;
                         id?: T;
                         blockName?: T;
                     };
