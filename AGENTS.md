@@ -109,6 +109,8 @@ CMS block slugs must stay in sync with `components/blocks/reusableLayout/Reusabl
 | `eventOverview`  | `EventsOverviewBlock` (needs `eventsOnPage` filter from the page) |
 | `teaser`         | `TeaserBlock`                                                     |
 | `slider`         | `SliderBlock`                                                     |
+| `exhibition`     | `ExhibitionBlock` (circles only)                                  |
+| `imageRow`       | `ImageRowBlock` (pages, circles, organisations)                   |
 
 Adding a block is a **cross-repo** change: define it in the CMS, attach it to the right collections/globals, regenerate types, copy types here, add a renderer. Unknown `blockType` is ignored with a console warning.
 

@@ -5,7 +5,9 @@ import type { Circle } from '@/types/payload/payload-types';
 import CallToActionBlock from '@blocks/callToActionBlock/CallToActionBlock';
 import CircleOverviewBlock from '@blocks/circleOverviewBlock/CircleOverviewBlock';
 import EventsOverviewBlock from '@blocks/eventOverviewBlock/EventsOverviewBlock';
+import ExhibitionBlock from '@blocks/exhibitionBlock/ExhibitionBlock';
 import HeadlineBlock from '@blocks/headlineBlock/HeadlineBlock';
+import ImageRowBlock from '@blocks/imageRowBlock/ImageRowBlock';
 import MediaBlock from '@blocks/mediaBlock/MediaBlock';
 import MediaContentBlock from '@blocks/mediaContent/MediaContentBlock';
 import SliderBlock from '@blocks/sliderBlock/SliderBlock';
@@ -41,6 +43,16 @@ const ReusableBlocks = ({ layoutElement, circles = null, previousBlock, nextBloc
                     size={layoutElement.size}
                     caption={layoutElement.caption}
                     effects={layoutElement.effects}
+                />
+            );
+
+        case 'imageRow':
+            return (
+                <ImageRowBlock
+                    headline={layoutElement.headline}
+                    images={layoutElement.images}
+                    appearance={layoutElement.appearance}
+                    width={layoutElement.width}
                 />
             );
 
@@ -88,6 +100,21 @@ const ReusableBlocks = ({ layoutElement, circles = null, previousBlock, nextBloc
                     linkHref={layoutElement.linkHref}
                     previousBlock={previousBlock}
                     nextBlock={nextBlock}
+                />
+            );
+
+        case 'exhibition':
+            return (
+                <ExhibitionBlock
+                    title={layoutElement.title}
+                    subtitle={layoutElement.subtitle}
+                    dateFrom={layoutElement.dateFrom}
+                    dateTo={layoutElement.dateTo}
+                    location={layoutElement.location}
+                    images={layoutElement.images}
+                    richText={layoutElement.richText}
+                    links={layoutElement.links}
+                    isFirst={previousBlock !== 'exhibition'}
                 />
             );
 
