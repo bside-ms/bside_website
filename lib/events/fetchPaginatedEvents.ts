@@ -1,4 +1,3 @@
-import formatDate from '@/lib/common/helper/formatDate';
 import isNotEmptyString from '@/lib/common/helper/isNotEmptyString';
 import getPayloadResponse from '@/lib/payload/getPayloadResponse';
 import type { DateDirection, EventFilter } from '@/types/EventsOnPage';
@@ -74,10 +73,10 @@ const fetchPaginatedEvents = ({
             // Probably wrong date format
         }
     } else if (direction === 'past') {
-        queryObject.where.eventDate = { less_than: formatDate(new Date(), 'yyyy-MM-dd') };
+        queryObject.where.eventDate = { less_than: formatISO(startOfDay(new Date())) };
         queryObject.sort = '-eventDate';
     } else {
-        queryObject.where.eventDate = { greater_than: formatDate(new Date(), 'yyyy-MM-dd') };
+        queryObject.where.eventDate = { greater_than_equal: formatISO(startOfDay(new Date())) };
         queryObject.sort = 'eventDate';
     }
 
