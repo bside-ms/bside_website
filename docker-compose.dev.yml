@@ -17,9 +17,16 @@ services:
             NEXT_PUBLIC_PAYLOAD_URL: http://localhost:3000
             FRONTEND_URL: http://localhost:3001
             NEXT_PUBLIC_FRONTEND_URL: http://localhost:3001
+            MAIL_HOST: mailpit
+            MAIL_PORT: '1025'
         extra_hosts:
             - host.docker.internal:host-gateway
         command: sh -c "if [ ! -x node_modules/.bin/next ]; then npm ci --force; fi && npm run dev -- -H 0.0.0.0"
+
+    mailpit:
+        image: axllent/mailpit:latest
+        ports:
+            - '127.0.0.1:8026:8025'
 
 volumes:
     website_node_modules:
