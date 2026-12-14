@@ -65,3 +65,8 @@ export type ImageRowBlockProps = Omit<
     Extract<NonNullable<Circle['layout']>[number], { blockType: 'imageRow' }>,
     'blockType' | 'blockName' | 'id'
 >;
+
+export type RoomOverviewBlockProps = Omit<
+    Extract<NonNullable<Page['layout']>[number], { blockType: 'roomOverview' }>,
+    'blockType' | 'blockName' | 'id'
+>;
