@@ -10,6 +10,7 @@ import HeadlineBlock from '@blocks/headlineBlock/HeadlineBlock';
 import ImageRowBlock from '@blocks/imageRowBlock/ImageRowBlock';
 import MediaBlock from '@blocks/mediaBlock/MediaBlock';
 import MediaContentBlock from '@blocks/mediaContent/MediaContentBlock';
+import RoomOverviewBlock from '@blocks/roomOverviewBlock/RoomOverviewBlock';
 import SliderBlock from '@blocks/sliderBlock/SliderBlock';
 import TeaserBlock from '@blocks/teaserBlock/TeaserBlock';
 import ContentBlock from '@blocks/textBlock/ContentBlock';
@@ -120,6 +121,9 @@ const ReusableBlocks = ({ layoutElement, circles = null, previousBlock, nextBloc
 
         case 'slider':
             return <SliderBlock imageSlides={layoutElement.imageSlides ?? []} />;
+
+        case 'roomOverview':
+            return <RoomOverviewBlock publicSpacesHeadline={layoutElement.publicSpacesHeadline} rooms={layoutElement.rooms} />;
 
         default:
             // @ts-expect-error | This should not happen, just precaution.

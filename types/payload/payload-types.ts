@@ -976,6 +976,72 @@ export interface Page {
                     blockType: 'eventOverview';
                 }
               | {
+                    /**
+                     * Wird über öffentlich nutzbaren Bereichen (z. B. Café, Foyer) angezeigt, sofern vorhanden.
+                     */
+                    publicSpacesHeadline?: string | null;
+                    rooms?:
+                        | {
+                              name: string;
+                              kind: 'bookable' | 'publicSpace';
+                              /**
+                               * Optional: wählt diesen Raum beim Klick auf "Anfragen" im Formular direkt aus.
+                               */
+                              formRoomId?:
+                                  | ('saal' | 'wohnzimmer' | 'gruppenraum1' | 'gruppenraum23' | 'kueche' | 'bewegung' | 'foyer')
+                                  | null;
+                              /**
+                               * Optional: wenn leer, wird ein Platzhalter angezeigt.
+                               */
+                              image?: (string | null) | Media;
+                              shortDescription: string;
+                              /**
+                               * z. B. "bis 400 stehend · bis 185 sitzend"
+                               */
+                              capacitySummary?: string | null;
+                              /**
+                               * z. B. "ab 50 €/Std. (Soli)"
+                               */
+                              startingPriceLabel?: string | null;
+                              /**
+                               * z. B. "ca. 280 m²" (leer lassen, solange unbekannt).
+                               */
+                              size?: string | null;
+                              setups?:
+                                  | {
+                                        label: string;
+                                        id?: string | null;
+                                    }[]
+                                  | null;
+                              equipment?: string | null;
+                              accessibility?: string | null;
+                              goodToKnow?: string | null;
+                              pricingRows?:
+                                  | {
+                                        period: string;
+                                        duration: string;
+                                        soli: string;
+                                        standard: string;
+                                        foerder: string;
+                                        id?: string | null;
+                                    }[]
+                                  | null;
+                              /**
+                               * Standard: "Diesen Raum anfragen"
+                               */
+                              ctaLabel?: string | null;
+                              /**
+                               * Standard: "/raumanfrage-test" (bei verknüpftem Raum mit ?raum=...)
+                               */
+                              ctaHref?: string | null;
+                              id?: string | null;
+                          }[]
+                        | null;
+                    id?: string | null;
+                    blockName?: string | null;
+                    blockType: 'roomOverview';
+                }
+              | {
                     sliderType: 'imageSlider';
                     imageSlides?:
                         | {
@@ -1045,6 +1111,12 @@ export interface NotFoundPage {
  */
 export interface ApiUser {
     id: string;
+    name?: string | null;
+    /**
+     * Optional: wird bei Änderungen über diesen API-Key als „Erstellt von“ / „Aktualisiert von“ eingetragen.
+     */
+    actAsUser?: (string | null) | User;
+    roles: ('public' | 'editor' | 'organisator' | 'admin')[];
     updatedAt: string;
     createdAt: string;
     enableAPIKey?: boolean | null;
@@ -1791,6 +1863,47 @@ export interface PagesSelect<T extends boolean = true> {
                         id?: T;
                         blockName?: T;
                     };
+              roomOverview?:
+                  | T
+                  | {
+                        publicSpacesHeadline?: T;
+                        rooms?:
+                            | T
+                            | {
+                                  name?: T;
+                                  kind?: T;
+                                  formRoomId?: T;
+                                  image?: T;
+                                  shortDescription?: T;
+                                  capacitySummary?: T;
+                                  startingPriceLabel?: T;
+                                  size?: T;
+                                  setups?:
+                                      | T
+                                      | {
+                                            label?: T;
+                                            id?: T;
+                                        };
+                                  equipment?: T;
+                                  accessibility?: T;
+                                  goodToKnow?: T;
+                                  pricingRows?:
+                                      | T
+                                      | {
+                                            period?: T;
+                                            duration?: T;
+                                            soli?: T;
+                                            standard?: T;
+                                            foerder?: T;
+                                            id?: T;
+                                        };
+                                  ctaLabel?: T;
+                                  ctaHref?: T;
+                                  id?: T;
+                              };
+                        id?: T;
+                        blockName?: T;
+                    };
               slider?:
                   | T
                   | {
@@ -1860,6 +1973,9 @@ export interface NotFoundPagesSelect<T extends boolean = true> {
  * via the `definition` "api-users_select".
  */
 export interface ApiUsersSelect<T extends boolean = true> {
+    name?: T;
+    actAsUser?: T;
+    roles?: T;
     updatedAt?: T;
     createdAt?: T;
     enableAPIKey?: T;

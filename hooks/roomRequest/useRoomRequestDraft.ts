@@ -5,6 +5,7 @@ import { getVisibleSteps } from '@/lib/roomRequest/logic';
 import type { Values } from '@/lib/roomRequest/types';
 
 const DRAFT_STORAGE_KEY = 'bside-room-request-draft';
+const PREFILLABLE_ROOMS = new Set(['saal', 'wohnzimmer', 'gruppenraum1', 'gruppenraum23', 'kueche', 'bewegung', 'foyer']);
 
 interface StoredDraft {
     values?: Values;
@@ -33,11 +34,17 @@ export const useRoomRequestDraft = (): RoomRequestDraftState => {
 
     useEffect(() => {
         try {
+            const queryRoom = new URLSearchParams(window.location.search).get('raum');
+            const validQueryRoom = queryRoom !== null && PREFILLABLE_ROOMS.has(queryRoom) ? queryRoom : null;
+
             const raw = window.sessionStorage.getItem(DRAFT_STORAGE_KEY);
             if (raw !== null) {
                 const parsed = JSON.parse(raw) as StoredDraft;
                 const restoredValues = parsed.values !== undefined ? { ...defaultValues(), ...parsed.values } : defaultValues();
-                if (parsed.values !== undefined) {
+                if (validQueryRoom !== null && (!Array.isArray(restoredValues.room) || restoredValues.room.length === 0)) {
+                    restoredValues.room = [validQueryRoom];
+                }
+                if (parsed.values !== undefined || validQueryRoom !== null) {
                     setValues(restoredValues);
                 }
                 const restoredSteps = getVisibleSteps(restoredValues);
@@ -53,6 +60,8 @@ export const useRoomRequestDraft = (): RoomRequestDraftState => {
                     setInitialRestoredStepId(parsed.stepId);
                 }
                 setMaxStepIndex(Math.max(restoredIndex, parsed.maxStepIndex ?? 0));
+            } else if (validQueryRoom !== null) {
+                setValues((previous) => ({ ...previous, room: [validQueryRoom] }));
             }
         } catch {
             // Ignore corrupted draft data and start with a clean form.
