@@ -25,6 +25,7 @@ const nextConfig = {
     swcMinify: true,
 
     images: {
+        unoptimized: process.env.PAYLOAD_URL?.includes('host.docker.internal') ?? false,
         remotePatterns: [
             {
                 protocol: 'https',

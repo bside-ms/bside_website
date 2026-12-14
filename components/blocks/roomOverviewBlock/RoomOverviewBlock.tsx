@@ -77,12 +77,12 @@ const RoomCard = ({ room, onSelect }: { room: RoomItem; onSelect: (room: RoomIte
                 )}
             </CardContent>
 
-            <CardFooter className="flex gap-2 border-t bg-neutral-50/70 px-6 py-3.5">
+            <CardFooter className="flex flex-wrap gap-2 border-t bg-neutral-50/70 px-4 py-3.5 sm:px-5 xl:px-6">
                 <Button type="button" variant="outline" size="sm" onClick={() => onSelect(room)} className="flex-1 text-sm">
                     Details &amp; Preise
                 </Button>
                 {isBookable && (
-                    <Button asChild size="sm" className="gap-1.5 text-sm">
+                    <Button asChild size="sm" className="flex-1 gap-1.5 text-sm">
                         <Link href={buildRoomRequestHref(room)}>
                             Anfragen
                             <LuArrowRight className="size-3.5" aria-hidden="true" />

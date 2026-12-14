@@ -85,7 +85,13 @@
     * {
         @apply border-border;
     }
+    html {
+        scrollbar-gutter: stable;
+    }
     body {
         @apply bg-background text-foreground;
+    }
+    html body[data-scroll-locked] {
+        margin-right: 0 !important;
     }
 }
