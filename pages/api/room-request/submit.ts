@@ -78,8 +78,21 @@ export default async (req: NextApiRequest, res: NextApiResponse): Promise<void> 
     const showDemo = process.env.ROOM_REQUEST_DEMO === 'true';
     const testPrefix = showDemo ? '[TEST] ' : '';
     const suggestion = suggestTariff(values);
-    const ticket = buildTicket(values, suggestion);
+    const draftTicket = buildTicket(values, suggestion);
     const recipient = process.env.ROOM_REQUEST_MAIL_TO;
+
+    // Create the ticket first so the internal mail can link to it, but never block mail delivery if OpenProject fails.
+    let created: { id: number; url: string } | null = null;
+    if (isOpenProjectConfigured()) {
+        try {
+            created = await createWorkPackage(`${testPrefix}${draftTicket.subject}`, draftTicket.description);
+        } catch (error) {
+            console.error('[room-request] OpenProject ticket creation failed:', error);
+            created = null;
+        }
+    }
+
+    const ticket = created !== null ? buildTicket(values, suggestion, created) : draftTicket;
 
     const transporter = createTransport({
         host: process.env.MAIL_HOST,
@@ -114,17 +127,6 @@ export default async (req: NextApiRequest, res: NextApiResponse): Promise<void> 
         });
     } catch {
         // The request itself is already delivered, so a failing copy is not worth an error.
-    }
-
-    // The ticket is a bonus: a failing OpenProject must not fail a request that already reached us by mail.
-    let created: { id: number; url: string } | null = null;
-    if (isOpenProjectConfigured()) {
-        try {
-            created = await createWorkPackage(`${testPrefix}${ticket.subject}`, ticket.description);
-        } catch (error) {
-            console.error('[room-request] OpenProject ticket creation failed:', error);
-            created = null;
-        }
     }
 
     res.status(200).json({

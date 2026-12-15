@@ -2,6 +2,7 @@ import isEmptyString from '@/lib/common/helper/isEmptyString';
 import { roomRequestSteps } from '@/lib/roomRequest/config';
 import { getVisibleFields, getVisibleSteps, list, one, pickVisibleValues, tariffLabels } from '@/lib/roomRequest/logic';
 import type { FieldConfig, TariffSuggestion, Values } from '@/lib/roomRequest/types';
+import type { CreatedTicket } from '@/lib/roomRequest/openProject';
 
 interface SummaryItem {
     label: string;
@@ -187,7 +188,7 @@ export interface TicketPayload {
 }
 
 /** Formats all answers in form order with the internal tariff suggestion at the end. */
-export const buildTicket = (rawValues: Values, suggestion: TariffSuggestion): TicketPayload => {
+export const buildTicket = (rawValues: Values, suggestion: TariffSuggestion, createdTicket?: CreatedTicket | null): TicketPayload => {
     const values = pickVisibleValues(rawValues);
     const name = `${one(values, 'firstName')} ${one(values, 'lastName')}`.trim();
     const email = one(values, 'email');
@@ -196,18 +197,27 @@ export const buildTicket = (rawValues: Values, suggestion: TariffSuggestion): Ti
     const answerSections = buildAnswerSections(values);
     const tariffSection = buildTariffSection(suggestion);
 
+    const openProjectLeadHtml =
+        createdTicket !== undefined && createdTicket !== null
+            ? `<p style="margin:0 0 8px;font-size:14px;line-height:1.55;color:#000000;">OpenProject-Ticket: <a href="${escapeHtml(createdTicket.url)}" style="color:#000000;font-weight:700;text-decoration:underline;text-underline-offset:3px;">#${createdTicket.id}</a></p>`
+            : '';
+
     const leadHtml =
         `<p style="margin:0 0 8px;font-size:14px;line-height:1.55;color:#000000;">` +
         `Neue Raumanfrage von <strong>${escapeHtml(name)}</strong>` +
         (email !== ''
             ? ` (<a href="mailto:${escapeHtml(email)}" style="color:#000000;text-decoration:underline;text-underline-offset:3px;">${escapeHtml(email)}</a>)`
             : '') +
-        `. Mit „Antworten“ schreibt ihr direkt zurück.</p>`;
+        `. Mit „Antworten“ schreibt ihr direkt zurück.</p>` +
+        openProjectLeadHtml;
+
+    const plainTextIntro =
+        createdTicket !== undefined && createdTicket !== null ? `OpenProject-Ticket #${createdTicket.id}: ${createdTicket.url}` : undefined;
 
     return {
         subject: `Raumanfrage: ${title} (${who})`,
         description: renderMarkdown([...answerSections, tariffSection]),
-        mailText: renderPlainText([...answerSections, tariffSection]),
+        mailText: renderPlainText([...answerSections, tariffSection], plainTextIntro),
         mailHtml: renderEmailLayout({
             heading: `${title} (${who})`,
             leadHtml,
