@@ -1,4 +1,10 @@
-import { COMMUNITY_CONTENT, OPEN_ENTRY_FREE, PRIVATE_OR_BUSINESS_FORMATS, roomRequestSteps } from '@/lib/roomRequest/config';
+import {
+    COMMERCIAL_CONTENT,
+    COMMUNITY_CONTENT,
+    OPEN_ENTRY_FREE,
+    PRIVATE_OR_BUSINESS_FORMATS,
+    roomRequestSteps,
+} from '@/lib/roomRequest/config';
 import type { Condition, FieldConfig, StepConfig, Tariff, TariffSuggestion, Values } from '@/lib/roomRequest/types';
 
 const toList = (value: string | Array<string> | undefined): Array<string> => {
@@ -249,7 +255,7 @@ export const suggestTariff = (rawValues: Values): TariffSuggestion => {
     const content = list(values, 'content');
     const communityContent = content.filter((entry) => COMMUNITY_CONTENT.includes(entry));
     const hasCommunityContent = communityContent.length > 0;
-    const onlyCommercialContent = content.length > 0 && !hasCommunityContent;
+    const onlyCommercialContent = content.length > 0 && content.every((entry) => COMMERCIAL_CONTENT.includes(entry));
 
     // Flags first, they are independent of the tariff.
     if (

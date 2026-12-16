@@ -31,12 +31,12 @@ const RoomCard = ({ room, onSelect }: { room: RoomItem; onSelect: (room: RoomIte
     const isBookable = room.kind !== 'publicSpace';
 
     return (
-        <Card className="flex flex-col overflow-hidden border-neutral-200 transition-shadow hover:shadow-md">
+        <Card className="flex flex-col overflow-hidden rounded-none border-2 border-black shadow-none transition-shadow hover:shadow-md">
             <button
                 type="button"
                 onClick={() => onSelect(room)}
                 aria-label={`${room.name}: Details und Preise öffnen`}
-                className="group relative aspect-[16/10] w-full overflow-hidden border-b bg-neutral-100 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group relative aspect-[16/10] w-full overflow-hidden border-b border-black bg-neutral-100 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
                 {imageUrl !== null ? (
                     <Image
@@ -77,12 +77,18 @@ const RoomCard = ({ room, onSelect }: { room: RoomItem; onSelect: (room: RoomIte
                 )}
             </CardContent>
 
-            <CardFooter className="flex gap-2 border-t bg-neutral-50/70 px-6 py-3.5">
-                <Button type="button" variant="outline" size="sm" onClick={() => onSelect(room)} className="flex-1 text-sm">
+            <CardFooter className="flex gap-2 border-t border-neutral-200 bg-neutral-50/70 px-6 py-3.5">
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => onSelect(room)}
+                    className="flex-1 rounded-none border-black bg-white text-sm text-black hover:bg-neutral-100"
+                >
                     Details &amp; Preise
                 </Button>
                 {isBookable && (
-                    <Button asChild size="sm" className="gap-1.5 text-sm">
+                    <Button asChild size="sm" className="gap-1.5 rounded-none text-sm">
                         <Link href={buildRoomRequestHref(room)}>
                             Anfragen
                             <LuArrowRight className="size-3.5" aria-hidden="true" />

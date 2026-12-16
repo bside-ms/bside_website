@@ -6,6 +6,8 @@ export type FieldType = 'text' | 'textarea' | 'select' | 'radio' | 'checkboxes' 
 export interface Option {
     value: string;
     label: string;
+    /** Optional secondary explanation or examples shown below the label in card layouts. */
+    hint?: string;
     showIf?: Condition;
     /** Selecting this option clears and disables all other options in the same checkbox group. */
     exclusive?: boolean;
@@ -36,6 +38,8 @@ export interface FieldConfig {
     placeholder?: string;
     options?: Array<Option>;
     inline?: boolean;
+    /** Renders choice options as a responsive 2-column grid of selectable tiles for faster scanning. */
+    layout?: 'list' | 'cards';
     /** Renders the field as a visually attached, indented follow-up to the previous question. */
     indent?: boolean;
     required?: boolean | Condition;
