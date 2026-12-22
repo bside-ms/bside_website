@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 import { isVisible, list } from '@/lib/roomRequest/logic';
 import type { FieldConfig, Values } from '@/lib/roomRequest/types';
+import { cn } from '@/lib/utils';
 
 interface ChoiceGroupFieldProps {
     id: string;
@@ -23,20 +24,25 @@ export const ChoiceGroupField = ({ id, field, values, label, help, disabled, onC
         <fieldset className="flex flex-col gap-2">
             <legend className="pb-1 font-serif text-lg">{label}</legend>
             {help}
-            <div className={field.inline === true ? 'flex flex-wrap gap-x-6 gap-y-2' : 'flex flex-col gap-2'}>
+            <div className={cn('flex gap-2', field.inline === true ? 'flex-wrap' : 'flex-col')}>
                 {field.options
                     ?.filter((option) => isVisible(option.showIf, values))
                     .map((option) => {
                         const optionDisabled = disabled || (exclusiveSelected !== undefined && option.value !== exclusiveSelected.value);
+
                         return (
                             <label
                                 key={option.value}
-                                className={`flex items-start gap-3 ${optionDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
+                                className={cn(
+                                    'flex items-start gap-3 rounded-md border border-neutral-300 bg-white px-3.5 py-2.5 text-sm transition-colors focus-within:ring-2 focus-within:ring-black focus-within:ring-offset-1 has-[:checked]:border-black has-[:checked]:bg-neutral-100/80 has-[:checked]:ring-1 has-[:checked]:ring-black',
+                                    field.inline === true && 'flex-1 sm:min-w-28 sm:flex-none',
+                                    optionDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:border-neutral-600',
+                                )}
                             >
                                 <input
                                     type={multiple ? 'checkbox' : 'radio'}
                                     name={id}
-                                    className="mt-1 size-4 shrink-0"
+                                    className="mt-0.5 size-4 shrink-0 accent-black"
                                     checked={selected.includes(option.value)}
                                     disabled={optionDisabled}
                                     onChange={(event) => {
@@ -53,7 +59,10 @@ export const ChoiceGroupField = ({ id, field, values, label, help, disabled, onC
                                         }
                                     }}
                                 />
-                                <span>{option.label}</span>
+                                <span className="flex flex-col gap-0.5 leading-snug">
+                                    <span className="font-medium text-neutral-900">{option.label}</span>
+                                    {option.hint !== undefined && <span className="text-xs text-neutral-600">{option.hint}</span>}
+                                </span>
                             </label>
                         );
                     })}

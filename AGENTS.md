@@ -206,6 +206,7 @@ CMS redirects are **not** baked into the image. `middleware.ts` reads them at re
 - New organisation landing page → expect a hardcoded Mongo id unless you replace that pattern on purpose.
 - Never commit secrets. `.env` and `website.env` stay off git.
 - Run tooling (`npm run lint`, `npm run prettier`, `npm run tsc`) inside the `website` dev container (`docker compose -f docker-compose.dev.yml exec website ...` when running, or `docker compose -f docker-compose.dev.yml run --rm website ...`). Do not run `task fix`.
+- Always use `cn` (`@/lib/utils`) for conditional or composed `className` values instead of template literals or ternaries.
 - Do not introduce App Router here just because the CMS uses it. This app is Pages Router.
 - Keep Payload 3 types and block slugs aligned across repos. A CMS-only field rename will type-break this app after the next type copy.
 - Event/news URL format on the website is `{id.slice(-4)}-{kebab}`. The CMS uses the same format for live preview and for the revalidate paths. If you touch slugs, change both repos and keep old slugs resolving (`createEventSlugOld` exists for a reason).

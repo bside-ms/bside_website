@@ -1,23 +1,15 @@
-// Declarative form description. Everything the form renders and every visibility rule lives in data,
-// so parts of it (texts, options, rooms) can later be served by a CMS global without touching the engine.
-
 export type FieldType = 'text' | 'textarea' | 'select' | 'radio' | 'checkboxes' | 'checkbox' | 'email' | 'tel' | 'date' | 'time' | 'notice';
 
 export interface Option {
     value: string;
     label: string;
+    hint?: string;
     showIf?: Condition;
-    /** Selecting this option clears and disables all other options in the same checkbox group. */
     exclusive?: boolean;
 }
 
-/** Answers are strings, multiple choice answers are string lists. A ticked single checkbox is 'ja'. */
 export type Values = Record<string, string | Array<string>>;
 
-/**
- * Conditions are evaluated against the answers. `equals` is true if one of the given values is selected,
- * `notEquals` is true if none of them is selected. Both work for single and multiple choice answers.
- */
 export type Condition =
     | { field: string; equals: string | Array<string> }
     | { field: string; notEquals: string | Array<string> }
@@ -36,19 +28,14 @@ export interface FieldConfig {
     placeholder?: string;
     options?: Array<Option>;
     inline?: boolean;
-    /** Renders the field as a visually attached, indented follow-up to the previous question. */
     indent?: boolean;
     required?: boolean | Condition;
     maxLength?: number;
     showIf?: Condition;
-    /** Consecutive visible fields with the same row key are placed side side-by-side on wider screens. */
     row?: string;
-    /** Shared headline rendered once above a row group; individual field labels become compact sub-labels. */
     rowTitle?: string;
-    /** Spans 2 columns inside a 2-column row grid on wider screens. */
     colSpan?: 2;
     defaultValue?: string;
-    /** Suggests an answer when the field becomes visible and is still empty. */
     prefill?: (values: Values) => string | undefined;
     link?: { label: string; href: string };
 }

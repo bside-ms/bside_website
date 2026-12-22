@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import type { ReactElement, SyntheticEvent } from 'react';
 import MobileNavigationItems from '@/components/layout/navigation/mobile/MobileNavigationItems';
 import { useAppContext } from '@/components/layout/next/AppContext';
+import { cn } from '@/lib/utils';
 
 const MobileNavigationOverlay = (): ReactElement | null => {
     const { isNavigationOpen, toggleNavigation } = useAppContext();
@@ -19,7 +20,7 @@ const MobileNavigationOverlay = (): ReactElement | null => {
     return (
         <>
             <nav
-                className="fixed right-0 z-40 h-[833px] w-[360px] transition-all lg:hidden"
+                className="pointer-events-auto fixed right-0 z-40 h-[833px] w-[360px] transition-all lg:hidden"
                 style={isNavigationOpen ? { right: 0 } : { right: '-833px' }}
             >
                 <svg
@@ -50,11 +51,10 @@ const MobileNavigationOverlay = (): ReactElement | null => {
             </nav>
 
             <div
-                className={
-                    isNavigationOpen
-                        ? 'fixed inset-0 z-30 bg-black opacity-30 transition-opacity'
-                        : 'pointer-events-none fixed inset-0 z-30 bg-black opacity-0'
-                }
+                className={cn(
+                    'fixed inset-0 z-30 bg-black',
+                    isNavigationOpen ? 'pointer-events-auto opacity-30 transition-opacity' : 'pointer-events-none opacity-0',
+                )}
                 onClick={isNavigationOpen ? toggleNavigation : undefined}
             />
         </>

@@ -49,7 +49,7 @@ export default ({ about }: Props): ReactElement => {
                 <div className="py-1" />
 
                 <ContentWrapper>
-                    <Headline title="Diese Seite wurde nicht gefunden nicht gefunden." teaser="404" level="h1" as="h2" />
+                    <Headline title="Diese Seite wurde nicht gefunden." teaser="404" level="h1" as="h2" />
 
                     <div className="py-4" />
 
