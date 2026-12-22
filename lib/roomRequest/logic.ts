@@ -1,4 +1,10 @@
-import { COMMUNITY_CONTENT, OPEN_ENTRY_FREE, PRIVATE_OR_BUSINESS_FORMATS, roomRequestSteps } from '@/lib/roomRequest/config';
+import {
+    COMMERCIAL_CONTENT,
+    COMMUNITY_CONTENT,
+    OPEN_ENTRY_FREE,
+    PRIVATE_OR_BUSINESS_FORMATS,
+    roomRequestSteps,
+} from '@/lib/roomRequest/config';
 import type { Condition, FieldConfig, StepConfig, Tariff, TariffSuggestion, Values } from '@/lib/roomRequest/types';
 
 const toList = (value: string | Array<string> | undefined): Array<string> => {
@@ -136,7 +142,6 @@ const validateField = (field: FieldConfig, value: string | Array<string> | undef
     return undefined;
 };
 
-/** Validates the visible fields of the given steps. Returns a map of field id to message. */
 export const validateSteps = (steps: Array<StepConfig>, values: Values): Record<string, string> => {
     const effective = getEffectiveValues(values);
     const errors: Record<string, string> = {};
@@ -213,7 +218,6 @@ export const validateSteps = (steps: Array<StepConfig>, values: Values): Record<
     return errors;
 };
 
-/** Visible answers only, trimmed. Used for the submit payload, the mail and the ticket. */
 export const pickVisibleValues = (values: Values): Values => {
     const effective = getEffectiveValues(values);
     const result: Values = {};
@@ -249,9 +253,8 @@ export const suggestTariff = (rawValues: Values): TariffSuggestion => {
     const content = list(values, 'content');
     const communityContent = content.filter((entry) => COMMUNITY_CONTENT.includes(entry));
     const hasCommunityContent = communityContent.length > 0;
-    const onlyCommercialContent = content.length > 0 && !hasCommunityContent;
+    const onlyCommercialContent = content.length > 0 && content.every((entry) => COMMERCIAL_CONTENT.includes(entry));
 
-    // Flags first, they are independent of the tariff.
     if (
         content.includes('verkauf') ||
         one(values, 'requesterType') === 'sonstiges' ||
@@ -266,7 +269,6 @@ export const suggestTariff = (rawValues: Values): TariffSuggestion => {
         flags.push('Freiwilliger Förder-Tarif');
     }
 
-    // 1. Förder
     const foerderReasons: Array<string> = [];
     if (formats.some((format) => PRIVATE_OR_BUSINESS_FORMATS.includes(format))) {
         foerderReasons.push('Format: private Feier oder betriebliche Veranstaltung');
@@ -281,7 +283,6 @@ export const suggestTariff = (rawValues: Values): TariffSuggestion => {
         return { tariff: 'foerder', reasons: foerderReasons, flags };
     }
 
-    // 2. Soli
     const moneyAnswers = [one(values, 'soliIncome'), one(values, 'soliExpenses'), one(values, 'soliFunding')];
     if (one(values, 'soliWanted') === 'ja' && moneyAnswers.includes('ja')) {
         flags.push('Soli abgelehnt wegen Budget');
@@ -305,7 +306,6 @@ export const suggestTariff = (rawValues: Values): TariffSuggestion => {
         return { tariff: 'soli', reasons, flags };
     }
 
-    // 3. Standard
     reasons.push('Standardfall: weder Förder- noch Soli-Kriterien erfüllt.');
     return { tariff: 'standard', reasons, flags };
 };
