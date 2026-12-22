@@ -11,7 +11,7 @@ import InlineButton from '@blocks/buttonBlock/InlineButton';
 import HeadlineTag from 'components/blocks/headlineBlock/HeadlineTag';
 import isNotEmptyString from '@/lib/common/helper/isNotEmptyString';
 import isEmptyString from '@/lib/common/helper/isEmptyString';
-import { stringContainsEmail } from '@/lib/common/url';
+import { parseMailtoHref, replaceSpamDomain, stringContainsEmail } from '@/lib/common/url';
 
 interface LinkSlateChild {
     type: 'link';
@@ -105,15 +105,26 @@ const serializeLink = (node: LinkSlateChild, index: number): ReactElement => {
         return <></>;
     }
 
-    const linkText = node.children[0]?.text;
+    const linkText = node.children.map((child) => child.text).join('');
+    const mail = parseMailtoHref(node.url);
 
-    if (isNotEmptyString(node.url) && node.url.startsWith('mailto:')) {
-        let mail = node.url.substring(7);
-        mail = mail.startsWith('//') ? mail.substring(2) : mail;
-        mail = mail.replace('.spam', '.ms');
+    if (mail !== null) {
+        const displayText = isNotEmptyString(linkText) ? replaceSpamDomain(linkText) : (mail.split('?')[0] ?? mail);
+
+        if (node.fields?.appearance === 'button') {
+            return (
+                <InlineButton key={index} title="" text={displayText} href={`mailto:${mail}`} target={node.newTab ? '_blank' : '_self'} />
+            );
+        }
 
         return (
-            <Obfuscate email={mail} key={`mail-${mail}`} className="italic underline underline-offset-4 hover:text-orange-500 sm:text-lg" />
+            <Obfuscate
+                email={mail}
+                key={`mail-${index}-${mail}`}
+                className="italic underline underline-offset-4 hover:text-orange-500 sm:text-lg"
+            >
+                {displayText}
+            </Obfuscate>
         );
     }
 
