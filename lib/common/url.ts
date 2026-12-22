@@ -35,7 +35,10 @@ export const processSlug = (rawSlug: string | Array<string> | undefined): string
 const obfuscatedEmailRegex =
     /\b[a-zA-Z0-9._%+-]+(\s?@|\s?\[at]|\s?ä|\s?ät|\s?\(at\)|\s?\(ät\)|\sat\s|\sät\s)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/;
 export const stringContainsEmail = (text: string): boolean => {
-    if (!isString(text)) return false;
+    if (!isString(text)) {
+        return false;
+    }
+
     if (
         /^https?:\/\//i.test(text) ||
         /^www\./i.test(text) ||
@@ -43,5 +46,28 @@ export const stringContainsEmail = (text: string): boolean => {
     ) {
         return false;
     }
+
     return obfuscatedEmailRegex.test(text);
+};
+
+export const replaceSpamDomain = (text: string): string => text.replace(/\.spam(?=$|[\s/?#,;:!)\]'"’”])/gi, '.ms');
+
+export const parseMailtoHref = (href: string | null | undefined): string | null => {
+    if (!isString(href)) {
+        return null;
+    }
+
+    const trimmed = href.trim();
+
+    if (!/^mailto:/i.test(trimmed)) {
+        return null;
+    }
+
+    const mail = trimmed.slice(7).replace(/^\/\//, '');
+
+    if (mail === '') {
+        return null;
+    }
+
+    return replaceSpamDomain(mail);
 };
