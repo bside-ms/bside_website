@@ -36,6 +36,8 @@ export default [
 
     {
         rules: {
+            curly: ['error', 'all'],
+
             'react/display-name': 'off',
 
             'tailwindcss/no-custom-classname': 'error',
